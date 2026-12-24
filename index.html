@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>متحفنا</title><style>
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>متحفنا</title><link rel="preload" as="script" href="models-saif.js"><link rel="preload" as="script" href="models-rokia-1.js"><link rel="preload" as="script" href="models-rokia-2.js"><style>
 *{box-sizing:border-box;margin:0;font-family:system-ui,sans-serif;-webkit-user-select:none;user-select:none}body{overflow:hidden;background:#26241f;height:100dvh}canvas{display:block;position:fixed;top:0;left:0;width:100%;height:100%;touch-action:none}
 .p{position:fixed}button,input{font-size:16px;border:0;border-radius:22px;padding:10px 15px;background:#fff;color:#2b2926}button{box-shadow:0 2px 8px #0004}
 #login{inset:0;background:#2b2926;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:#f3e9da;z-index:9}
@@ -3898,7 +3898,7 @@ input{-webkit-user-select:text;user-select:text}
 </script><script src="models-saif.js"></script><script src="models-rokia-1.js"></script><script src="models-rokia-2.js"></script><script>const $=i=>document.getElementById(i),T3=THREE,V=(x,y,z)=>new T3.Vector3(x,y,z);
 const R=new T3.WebGLRenderer({antialias:devicePixelRatio<2,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.outputEncoding=T3.sRGBEncoding;document.body.prepend(R.domElement);
 const S=new T3.Scene();S.background=new T3.Color('#26241f');const cam=new T3.PerspectiveCamera(50,1,.1,80);
-let W0=0,H0=0;function size(){const c=R.domElement,w=c.clientWidth,h=c.clientHeight;if(!w||!h||(w==W0&&h==H0))return;W0=w;H0=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}size();
+let W0=0,H0=0;function size(){const v=window.visualViewport,w=Math.round(v?v.width:innerWidth),h=Math.round(v?v.height:innerHeight);if(!w||!h||(w==W0&&h==H0))return;W0=w;H0=h;const c=R.domElement;c.style.width=w+'px';c.style.height=h+'px';R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}size();addEventListener('resize',size);addEventListener('orientationchange',()=>{W0=H0=0;setTimeout(size,60)});if(window.visualViewport)visualViewport.addEventListener('resize',size);
 S.add(new T3.HemisphereLight('#fff6ea','#9a8b78',.85));const sun=new T3.DirectionalLight('#fff0dd',.45);sun.position.set(2,6,4);S.add(sun);
 let G=S;function box(w,h,d,c,x,y,z,basic){const m=new T3.Mesh(new T3.BoxGeometry(w,h,d),new (basic?T3.MeshBasicMaterial:T3.MeshLambertMaterial)({color:c}));m.position.set(x,y,z);G.add(m);return m}
 function tex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'));const t=new T3.CanvasTexture(c);t.encoding=T3.sRGBEncoding;return t}
@@ -4006,7 +4006,7 @@ function reach(c,side,T,pole){const A=c.B[side+'Arm'],F=c.B[side+'ForeArm'],H=c.
 const rq2=c.root.getWorldQuaternion(new T3.Quaternion()),p=pole.clone().applyQuaternion(rq2);p.addScaledVector(u,-p.dot(u)).normalize();const k=(l1*l1+d*d-l2*l2)/(2*l1*d),E=P0.clone().addScaledVector(u,l1*k).addScaledVector(p,l1*Math.sqrt(Math.max(0,1-k*k)));
 aim(A,F,E.clone().sub(P0));aim(F,H,P0.clone().addScaledVector(u,d).sub(E))}
 function mouth(c,u,f){const h=at3(c,'Head'),up=at3(c,'HeadTop_End').sub(h).normalize(),fw=V(0,0,1).applyQuaternion(c.root.getWorldQuaternion(new T3.Quaternion()));fw.addScaledVector(up,-fw.dot(up)).normalize();return h.addScaledVector(up,u).addScaledVector(fw,f)}
-function kiss(k){const M=chars.Saif,G2=chars.Rokia;for(let i=0;i<3;i++){const a=mouth(M,.055,.13),b=mouth(G2,.035,.12),d=a.clone().sub(b);if(!i)M.body.position.y-=Math.max(0,Math.min(.07,d.y));G2.root.position.x+=d.x*k;G2.root.position.z+=d.z*k;M.root.updateMatrixWorld(true);G2.root.updateMatrixWorld(true)}
+function kiss(k){const M=chars.Saif,G2=chars.Rokia;for(let i=0;i<3;i++){const a=mouth(M,.055,.13),b=mouth(G2,.035,.12),d=a.clone().sub(b);if(!i)M.body.position.y-=Math.max(0,Math.min(.07,d.y));const mv=reqName=='Rokia'?M:G2,sg=reqName=='Rokia'?-1:1;mv.root.position.x+=sg*d.x*k;mv.root.position.z+=sg*d.z*k;M.root.updateMatrixWorld(true);G2.root.updateMatrixWorld(true)}
 M.root.updateMatrixWorld(true);G2.root.updateMatrixWorld(true);const w=at3(G2,'Spine'),n=at3(M,'Neck');reach(M,'Left',w.clone(),V(1,-.4,-.3));reach(M,'Right',w,V(-1,-.4,-.3));reach(G2,'Left',n.clone(),V(1,-1,0));reach(G2,'Right',n,V(-1,-1,0))}
 function animate(list,t,k){const L=[...list].sort(a=>a.name==carrier?1:-1);for(const c of L)apply(c,pose(c,t),k);if(pair=='kiss')return kiss(k);if(pair!='carry')return;const C=chars[carrier],K=mate(C),down=y=>V(0,y,0);
 reach(C,'Left',at3(K,'Spine2').add(down(-.08)),V(1,-1,-.3));reach(C,'Right',at3(K,'LeftLeg').lerp(at3(K,'RightLeg'),.5).add(down(-.09)),V(-1,-1,-.3));
@@ -4014,20 +4014,20 @@ const n=at3(C,'Neck');reach(K,'Left',n.clone().add(down(-.03)),V(0,-1,.4));reach
 const ring=new T3.Group();{const m=(g,c,y)=>{const x=new T3.Mesh(g,new T3.MeshBasicMaterial({color:c}));x.position.y=y;ring.add(x);return x};m(new T3.BoxGeometry(.12,.05,.1),'#b3122e',0);m(new T3.BoxGeometry(.12,.1,.02),'#b3122e',.07).position.z=-.055;m(new T3.TorusGeometry(.025,.006,8,20),'#ffd56b',.045)}ring.visible=false;S.add(ring);
 // flow
 let carrier='Saif',me,other,pair=null,started=false,free=false;const keys={},joy={x:0,y:0};
-const mate=c=>chars[c.name=='Saif'?'Rokia':'Saif'];let approach=null,approachT=0;
+const mate=c=>chars[c.name=='Saif'?'Rokia':'Saif'];let approach=null,approachT=0,reqName='Saif';
 const angLerp=(a,b,k)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*k;
 function spot(type,a){const h=a.root.rotation.y,f=V(Math.sin(h),0,Math.cos(h)),l=V(f.z,0,-f.x),at=(v,d)=>a.root.position.clone().addScaledVector(v,d);
-if(type=='hold')return[at(l,.62),h];if(type=='hug')return[at(f,.25),h+Math.PI];if(type=='kiss')return[at(f,.34),h+Math.PI];
-if(type=='kneel')return[at(f,.95),h+Math.PI];return[at(f,.27),h]}
-function together(type,instant){const a=chars[type=='carry'?carrier:'Saif'],b=mate(a);
-if(type&&!instant){approach=type;approachT=0;pair=null;a.walk=b.walk=0;a.act=type=='kneel'?'kneel':'idle';b.act='idle';ring.visible=type=='kneel';
-if(type=='kneel'){const h=a.root.rotation.y;ring.position.copy(a.root.position).addScaledVector(V(Math.sin(h),0,Math.cos(h)),.47);ring.position.y=.9;ring.rotation.y=h}return}
+if(type=='hold')return[at(l,a.name=='Saif'?.62:-.62),h];if(type=='hug')return[at(f,.25),h+Math.PI];if(type=='kiss')return[at(f,.34),h+Math.PI];
+if(type=='kneel')return[at(f,.95),h+Math.PI];return[at(f,carrier==a.name?.27:-.27),h]}
+function together(type,instant,req){if(type&&req)reqName=req;const a=chars[type?reqName:'Saif'],b=mate(a);
+if(type&&!instant){approach=type;approachT=0;pair=null;a.walk=b.walk=0;a.act=type=='kneel'&&a.name=='Saif'?'kneel':'idle';b.act='idle';ring.visible=type=='kneel'&&a.name=='Saif';
+if(ring.visible){const h=a.root.rotation.y;ring.position.copy(a.root.position).addScaledVector(V(Math.sin(h),0,Math.cos(h)),.47);ring.position.y=.9;ring.rotation.y=h}return}
 const wasApproach=approach;approach=null;pair=type;a.walk=b.walk=0;a.body.rotation.z=b.body.rotation.z=0;b.body.position.x=0;
 if(!type){a.act=b.act='idle';ring.visible=false;if(!wasApproach)b.root.position.set(a.root.position.x-.9,0,a.root.position.z);return}
-const h=a.root.rotation.y,f=V(Math.sin(h),0,Math.cos(h)),[sp,sr]=spot(type,a);b.root.position.copy(sp);b.root.rotation.y=sr;
+const[sp,sr]=spot(type,a);b.root.position.copy(sp);b.root.rotation.y=sr;
 a.act=b.act=type;ring.visible=type=='kneel';
-if(type=='kneel'){b.act='surprise';ring.position.copy(a.root.position).addScaledVector(f,.47);ring.position.y=.9;ring.rotation.y=h}}
-function approachStep(dt){const type=approach,a=chars[type=='carry'?carrier:'Saif'],b=mate(a),[sp,sr]=spot(type,a),d=V(sp.x-b.root.position.x,0,sp.z-b.root.position.z),dist=d.length();approachT+=dt;
+if(type=='kneel'){chars.Saif.act='kneel';chars.Rokia.act='surprise';const k=chars.Saif,h=k.root.rotation.y;ring.position.copy(k.root.position).addScaledVector(V(Math.sin(h),0,Math.cos(h)),.47);ring.position.y=.9;ring.rotation.y=h}}
+function approachStep(dt){const type=approach,a=chars[reqName],b=mate(a),[sp,sr]=spot(type,a),d=V(sp.x-b.root.position.x,0,sp.z-b.root.position.z),dist=d.length();approachT+=dt;
 if(dist<.04||approachT>8){together(type,true);return}
 b.walk=1;const mv=d.normalize().multiplyScalar(Math.min(dist,1.15*dt));walk(b.root.position,mv.x,mv.z);
 let want=Math.atan2(d.x,d.z);if(dist<.45)want=angLerp(want,sr,1-dist/.45);
@@ -4037,13 +4037,13 @@ function ask(title,sub,yes,lines){card.hidden=false;let n=0;card.innerHTML=`<div
 $('no').onclick=()=>{const s=lines[n%lines.length];$('sub').textContent=s;screenText(title,s);const z=1+Math.min(++n,6)*.18;$('yes').style.cssText=`font-size:${16*z}px`};$('yes').onclick=()=>{card.hidden=true;yes()}}
 const LINES=['متأكد؟ فكّر تاني 🥺','القطة زعلت 😿','الزرار ده شكله بايظ 😌','طب وعشان خاطري؟','مفيش غير Yes خلاص 💘'];
 let hearts=[];function confetti(){const g=new T3.PlaneGeometry(.09,.09),t=tex(64,64,c=>{c.font='50px sans-serif';c.fillText('❤️',4,50)});for(let i=0;i<140;i++){const m=plane(.11,.11,t,Math.random()*9-4.5,2+Math.random()*4,Math.random()*14-9);hearts.push(m)}}
-function intro(){const a=chars.Saif;goto(true);a.root.position.set(-.35,0,0);a.root.rotation.y=Math.PI/2;together('kneel',true);card.classList.add('low');const yes=()=>{card.classList.remove('low');together('hug',true);confetti();setTimeout(()=>{hearts.forEach(x=>x.visible=false);goto(false);screenText('Yaaay ❤️','You made me the happiest');together(null);a.root.position.set(.45,0,-5);chars.Rokia.root.position.set(-.45,0,-5);for(const c of Object.values(chars))c.root.rotation.y=Math.PI;free=true;$('ui').hidden=false;setTimeout(()=>confirmBox(other.name+' بيطلب حضن 🤗',()=>together('hug')),30000)},5000)};if(me.name=='Rokia')ask('Will you be my gf?','please please please 🥺',yes,LINES);else{screenText('Will you be my gf?','');card.hidden=false;card.innerHTML='<h3>إنت راكع ومستني ردها 💍</h3>';setTimeout(()=>{card.hidden=true;yes()},7000)}}
+function intro(){const a=chars.Saif;goto(true);a.root.position.set(-.35,0,0);a.root.rotation.y=Math.PI/2;together('kneel',true);card.classList.add('low');const yes=()=>{card.classList.remove('low');together('hug',true);confetti();setTimeout(()=>{hearts.forEach(x=>x.visible=false);goto(false);screenText('Yaaay ❤️','You made me the happiest');together(null);a.root.position.set(.45,0,-5);chars.Rokia.root.position.set(-.45,0,-5);for(const c of Object.values(chars))c.root.rotation.y=Math.PI;free=true;$('ui').hidden=false;setTimeout(()=>confirmBox(other.name+' بيطلب حضن 🤗',()=>together('hug',false,other.name)),30000)},5000)};if(me.name=='Rokia')ask('Will you be my gf?','please please please 🥺',yes,LINES);else{screenText('Will you be my gf?','');card.hidden=false;card.innerHTML='<h3>إنت راكع ومستني ردها 💍</h3>';setTimeout(()=>{card.hidden=true;yes()},7000)}}
 function confirmBox(text,yes){card.hidden=false;card.innerHTML=`<h3>${text}</h3><p><button id="yes">Yes</button> <button id="no">No</button></p>`;$('yes').onclick=()=>{card.hidden=true;yes()};$('no').onclick=()=>card.hidden=true}
 const CMDS=[[null,/^(وقف|كفاية|نزلني|نزليني|سيبني|سيبيني|stop)/i],['kneel',/خاتم|تتجوزيني|ring/i],['hug',/حضن|hug/i],['kiss',/بوس[ةه]|أبوسك|ابوسك|بوسني|kiss/i],['carry',/شيل|carry/i],['hold',/[إا]يدك|امسك|إمسك|hand/i],['wave',/^(هاي|باي|لوح|hi|bye)/i],['surprise',/مفاجأ|wow/i]];
 function command(s){if(/^(قوم|قومي)/.test(s.trim())){together(null);return true}
 if(/[اأ]قعد/.test(s)){together(null);if(sit(me)&&/جنبي/.test(s))setTimeout(()=>{other.root.position.copy(me.root.position);if(sit(other))say(other,'قعدت جنبك ❤️')},1500);return true}
 const hit=CMDS.find(c=>c[1].test(s.trim()));if(!hit)return false;const t=hit[0];if(t=='carry'){together(null);carrier=/شيلني|شيليني|تشيلني|تشيليني/.test(s)?other.name:me.name}
-if(!t)together(null);else if(t=='wave'||t=='surprise'){together(null);me.act=t}else setTimeout(()=>{say(other,'موافق ❤️');together(t)},1500);return true}
+if(!t)together(null);else if(t=='wave'||t=='surprise'){together(null);me.act=t}else setTimeout(()=>{say(other,'موافق ❤️');together(t,false,me.name)},1500);return true}
 function say(c,s){c.bubEl.textContent=s;c.bubEl.hidden=!s;clearTimeout(c.tm);c.tm=setTimeout(()=>c.bubEl.hidden=true,6000)}
 const send=()=>{const s=$('msg').value.trim();if(!s)return;say(me,s);$('msg').value='';if(free&&command(s))return;setTimeout(()=>say(other,'❤️ سمعاك'.replace('سمعاك',other.name=='Rokia'?'سمعاك':'سامعك')),1500)};$('send').onclick=send;$('msg').onkeydown=e=>{if(e.key=='Enter')send()};
 onkeydown=e=>{if(e.target.tagName!='INPUT')keys[e.code]=1};onkeyup=e=>keys[e.code]=0;
@@ -4069,7 +4069,7 @@ else cam.position.set(0,1.6,tall?4.7:3),cam.lookAt(0,tall?.9:1,0)}
 function labels(){for(const c of Object.values(chars)){const v=c.B.Head.getWorldPosition(V()).add(V(0,.34,0)).project(cam),x=(v.x+1)*innerWidth/2,y=(1-v.y)*innerHeight/2;
 c.nameEl.hidden=!started||c==me||v.z>1;c.nameEl.style.cssText=`left:${x}px;top:${y}px`;c.bubEl.style.left=x+'px';c.bubEl.style.top=(y-(c==me?0:28))+'px'}}
 let last=0;function loop(ms){const t=ms/1000,dt=Math.min(.05,t-last);last=t;size();air.visible=started;if(onBeach)fly(t);if(!started){const L=Object.values(chars);for(const c of L)apply(c,pose(c,t),1);cam.position.set(0,1.6,innerHeight>innerWidth?4.7:3.2);cam.lookAt(0,innerHeight>innerWidth?-.15:1.3,0)}if(started){step(t,dt);view();labels()}R.render(S,cam);if(!window.HOLD)requestAnimationFrame(loop)}
-function load(n){const s=atob(MODELS[n]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Promise((ok,no)=>new T3.GLTFLoader().parse(u.buffer,'',ok,no))}
+function load(n){return fetch('data:application/octet-stream;base64,'+MODELS[n]).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>new T3.GLTFLoader().parse(b,'',ok,no)))}
 window.ready=(async()=>{const gl=load('Rokia'),m=(await load('Saif')).scene,B={};m.traverse(o=>{if(o.isBone){const n=o.name.replace(/^mixamorig:?/,'').replace(/_\d+$/,'');B[n]=B[n]||o}if(o.isSkinnedMesh)o.frustumCulled=false});m.rotation.y=Math.PI;m.traverse(o=>{if(o.isMesh)for(const x of[].concat(o.material))x.color.setScalar(.8)});m.traverse(o=>{if(o.name=='Object_7'&&o.isSkinnedMesh){const p=o.geometry.attributes.position,n=o.geometry.attributes.normal;for(let i=0;i<p.count;i++){const y=p.getY(i);if(y>.16&&y<1.02)p.setXYZ(i,p.getX(i)-n.getX(i)*.012,y-n.getY(i)*.012,p.getZ(i)-n.getZ(i)*.012)}}});makeChar('Saif',m,B);
 const g=rigGirl((await gl).scene);g.model.traverse(o=>{if(o.isMesh)for(const x of[].concat(o.material))if(x.map){x.emissive.set('#fff');x.emissiveMap=x.map;x.emissiveIntensity=.28;x.needsUpdate=true}});makeChar('Rokia',g.model,g.B);chars.Saif.root.position.set(.38,0,0);chars.Rokia.root.position.set(-.38,0,0);goto(true);$('go').disabled=false;$('go').textContent='Enter';requestAnimationFrame(loop)})();
 function start(n){me=chars[n];other=chars[n=='Saif'?'Rokia':'Saif'];$('login').hidden=true;started=true;intro()}
