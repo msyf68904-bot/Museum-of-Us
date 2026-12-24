@@ -3954,21 +3954,27 @@ const banner=new T3.Mesh(new T3.PlaneGeometry(1.5,1.7,24,1),new T3.MeshBasicMate
 function fly(t){air.position.set(4.5-(t*.55)%9,3.7+Math.sin(t*1.3)*.07,-6);prop.rotation.x=t*30;const p=banner.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)*4-t*6)*.07*(p.getX(i)+.75));p.needsUpdate=true;foam.forEach((f,k)=>f.position.z=-4-k*.6+Math.sin(t*1.1+k)*.18)}
 G=S;let onBeach=false;function goto(b){onBeach=b;beach.visible=b;museum.visible=!b;S.background=b?sky:new T3.Color('#26241f')}goto(false);
 // Characters
-const J={Hips:[0,.96,0],Spine:[0,1.07,0],Spine2:[0,1.22,0],Neck:[0,1.43,0],Head:[0,1.5,0],HeadTop_End:[0,1.72,0]},P={Spine:'Hips',Spine2:'Spine',Neck:'Spine2',Head:'Neck',HeadTop_End:'Head'};
-for(const[s,k]of[['Left',1],['Right',-1]])for(const[n,p,par]of[['Arm',[.14,1.37,-.01],'Spine2'],['ForeArm',[.40,1.37,-.02],'Arm'],['Hand',[.62,1.37,-.01],'ForeArm'],['HandMiddle1',[.72,1.37,0],'Hand'],['UpLeg',[.085,.92,0],'Hips'],['Leg',[.085,.52,0],'UpLeg'],['Foot',[.08,.09,-.02],'Leg'],['ToeBase',[.08,.02,.09],'Foot']]){J[s+n]=[p[0]*k,p[1],p[2]];P[s+n]=par=='Spine2'||par=='Hips'?par:s+par}
+const J={Hips:[0,1.068,0],Spine:[0,1.1,0],Spine2:[0,1.243,0],Neck:[0,1.357,0],Head:[0,1.418,0],HeadTop_End:[0,1.66,0]},P={Spine:'Hips',Spine2:'Spine',Neck:'Spine2',Head:'Neck',HeadTop_End:'Head'};
+for(const[s,k]of[['Left',1],['Right',-1]])for(const[n,p,par]of[['Arm',[.107,1.322,0],'Spine2'],['ForeArm',[.345,1.322,0],'Arm'],['Hand',[.561,1.322,0],'ForeArm'],['HandMiddle1',[.65,1.322,0],'Hand'],['UpLeg',[.08,.913,0],'Hips'],['Leg',[.08,.481,0],'UpLeg'],['Foot',[.08,.07,-.01],'Leg'],['ToeBase',[.08,.02,.07],'Foot']]){J[s+n]=[p[0]*k,p[1],p[2]];P[s+n]=par=='Spine2'||par=='Hips'?par:s+par}
 const sm=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t)};
 function rigGirl(root){root.updateMatrixWorld(true);const B={},list=[];for(const n in J){const b=new T3.Bone();b.name=n;B[n]=b;list.push(b)}for(const n in J){const p=P[n];B[n].position.fromArray(J[n]);if(p){B[n].position.sub(V(...J[p]));B[p].add(B[n])}}
 const g=new T3.Group();g.add(B.Hips);g.updateMatrixWorld(true);const sk=new T3.Skeleton(list),meshes=[];root.traverse(o=>o.isMesh&&meshes.push(o));
 for(const o of meshes){const geo=o.geometry.clone().applyMatrix4(o.matrixWorld),p=geo.attributes.position,si=[],sw=[];let part='',q=o;while(q){part+=q.name;q=q.parent}
 for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),a=Math.abs(x),s=x>0?'Left':'Right',w={},add=(n,v)=>v>0&&(w[n]=(w[n]||0)+v);
-const torso=f=>{const h=sm(1,1.14,y),c=sm(1.14,1.3,y),n=sm(1.42,1.5,y);add('Hips',f*(1-h));add('Spine',f*h*(1-c));add('Spine2',f*c*(1-n));add('Head',f*c*n)};
-if(/hair/.test(part)){const h=sm(1.3,1.55,y);add('Head',h);add('Spine2',1-h)}
+const torso=f=>{const h=sm(1.02,1.16,y),c=sm(1.16,1.3,y),n=sm(1.34,1.42,y);add('Hips',f*(1-h));add('Spine',f*h*(1-c));add('Spine2',f*c*(1-n));add('Head',f*c*n)};
+if(/hair/.test(part)){const h=sm(1.15,1.45,y);add('Head',h);add('Spine2',1-h)}
 else if(/sneaker/.test(part))add(s+'Foot',1);
-else if(a>.11&&y>1.18&&y<1.5){const m=sm(.11,.2,a),e=sm(.36,.44,a),h=sm(.59,.65,a);torso(1-m);add(s+'Arm',m*(1-e));add(s+'ForeArm',m*e*(1-h));add(s+'Hand',m*h)}
-else if(y<1){const leg=1-sm(.82,.99,y),k=1-sm(.47,.57,y),f=1-sm(.07,.13,y),mid=sm(0,.035,a);add('Hips',1-leg*mid);add(s+'UpLeg',leg*mid*(1-k));add(s+'Leg',leg*mid*k*(1-f));add(s+'Foot',leg*mid*f)}
+else if(a>.1&&y>1.12&&y<1.45){const m=sm(.1,.18,a),e=sm(.3,.38,a),h=sm(.52,.58,a);torso(1-m);add(s+'Arm',m*(1-e));add(s+'ForeArm',m*e*(1-h));add(s+'Hand',m*h)}
+else if(y<1.02){const leg=1-sm(.88,1,y),k=1-sm(.43,.53,y),f=1-sm(.06,.12,y),mid=sm(0,.035,a);add('Hips',1-leg*mid);add(s+'UpLeg',leg*mid*(1-k));add(s+'Leg',leg*mid*k*(1-f));add(s+'Foot',leg*mid*f)}
 else torso(1);
 const e=Object.entries(w).sort((a,b)=>b[1]-a[1]).slice(0,4),t=e.reduce((s,v)=>s+v[1],0);for(let k=0;k<4;k++){si.push(e[k]?list.indexOf(B[e[k][0]]):0);sw.push(e[k]?e[k][1]/t:0)}}
 geo.setAttribute('skinIndex',new T3.Uint16BufferAttribute(si,4));geo.setAttribute('skinWeight',new T3.Float32BufferAttribute(sw,4));const m=new T3.SkinnedMesh(geo,o.material);g.add(m);m.bind(sk,new T3.Matrix4());m.frustumCulled=false}
+return{model:g,B}}
+const JB={Hips:[0,1.002,.003],Spine:[0,1.061,.017],Spine2:[0,1.312,.004],Neck:[0,1.462,-.039],Head:[0,1.56,-.028],HeadTop_End:[0,1.766,-.028]};
+for(const[s,k]of[['Left',1],['Right',-1]])for(const[n,p,par]of[['Arm',[.157,1.413,-.03],'Spine2'],['ForeArm',[.385,1.413,-.03],'Arm'],['Hand',[.644,1.413,-.029],'ForeArm'],['HandMiddle1',[.719,1.421,-.027],'Hand'],['UpLeg',[.085,.957,-.001],'Hips'],['Leg',[.085,.585,-.009],'UpLeg'],['Foot',[.085,.126,-.036],'Leg'],['ToeBase',[.085,.046,.104],'Foot']]){JB[s+n]=[p[0]*k,p[1],p[2]]}
+function rigBoy(root){root.updateMatrixWorld(true);const B={},list=[];for(const n in JB){const b=new T3.Bone();b.name=n;B[n]=b;list.push(b)}for(const n in JB){const p=P[n];B[n].position.fromArray(JB[n]);if(p){B[n].position.sub(V(...JB[p]));B[p].add(B[n])}}
+const g=new T3.Group();g.add(B.Hips);g.updateMatrixWorld(true);const sk=new T3.Skeleton(list),meshes=[];root.traverse(o=>o.isMesh&&meshes.push(o));
+for(const o of meshes){const geo=o.geometry.clone().applyMatrix4(o.matrixWorld);const m=new T3.SkinnedMesh(geo,o.material);g.add(m);m.bind(sk,new T3.Matrix4());m.frustumCulled=false}
 return{model:g,B}}
 const KID={Hips:'Spine',Spine:'Spine1',Spine2:'Neck',Neck:'Head',Head:'HeadTop_End',LeftArm:'LeftForeArm',LeftForeArm:'LeftHand',LeftHand:'LeftHandMiddle1',RightArm:'RightForeArm',RightForeArm:'RightHand',RightHand:'RightHandMiddle1',LeftUpLeg:'LeftLeg',LeftLeg:'LeftFoot',RightUpLeg:'RightLeg',RightLeg:'RightFoot',LeftFoot:'LeftToeBase',RightFoot:'RightToeBase'};
 const chars={};
@@ -3977,7 +3983,7 @@ const sh=new T3.Mesh(new T3.CircleGeometry(.33,24),new T3.MeshBasicMaterial({col
 root.updateMatrixWorld(true);const c={name,root,body,B,rest:Object.values(B).map(b=>[b,b.quaternion.clone(),b.position.clone()]),cur:null,foot:B.LeftToeBase.getWorldPosition(V()).sub(B.LeftFoot.getWorldPosition(V())).normalize().toArray(),act:'idle',walk:0,hipW:B.Hips.getWorldPosition(V()).y};
 for(const k of['name','bub']){const d=document.createElement('div');d.className='p '+k;d.hidden=true;document.body.append(d);c[k+'El']=d}c.nameEl.textContent=name;return chars[name]=c}
 // pose = bone directions in character space (+x = own left, +z = front)
-function pose(c,t){const a=c.act,w=c.walk,ph=t*7.6,s=Math.sin(ph)*w,br=Math.sin(t*2)*.012,o={drop:(.015+Math.sin(ph)**2*.025)*w,Spine:[0,1,br+.05*w],Head:[0,1,0]};
+function pose(c,t){const a=c.act,w=c.walk,ph=t*7.6,s=Math.sin(ph)*w,br=Math.sin(t*2)*.012,o={drop:(.015+Math.sin(ph)**2*.025)*w,Spine:[0,1,br+.05*w],Spine2:[0,1,br+.05*w],Head:[0,1,0]};
 const leg=x=>[0,-Math.cos(x),Math.sin(x)];
 for(const[n,k,p]of[['Left',1,ph],['Right',-1,ph+Math.PI]]){const sn=Math.sin(p),cs=Math.cos(p),th=.42*sn*w,kn=(.05+.12*w*Math.max(0,-cs)+.9*w*Math.max(0,cs)**2),sw=-sn*w;
 o[n+'Arm']=[.15*k,-1,sw*.38];o[n+'ForeArm']=[.08*k,-1,.1+sw*.45+.12*Math.max(0,sw)];o[n+'Hand']=o[n+'ForeArm'];o[n+'UpLeg']=[.015*k,-Math.cos(th),Math.sin(th)];o[n+'Leg']=leg(th-kn);
@@ -3988,7 +3994,7 @@ if(a=='wave')arm('Right',[-1,.1,.1],[-.2+Math.sin(t*9)*.4,1,.1]);
 if(a=='surprise')both([.3,-.7,.6],[-.42,1,-.12]);
 if(a=='hold')c.name=='Saif'?arm('Left',[.45,-1,0],[.35,-1,.05]):arm('Right',[-.45,-1,0],[-.35,-1,.05]);
 if(a=='hug'){c.name=='Saif'?both([.45,-.45,.8],[-.75,-.1,.65]):both([.55,-.1,.8],[-1,.1,.15]);o.Head=[.25,1,.15]}
-if(a=='kiss'){const m=c.name=='Saif';o.Spine=[0,1,m?.34:-.04];o.Head=m?[.34,1,.3]:[-.34,1,-.2];both([.25,-1,.35],[-.3,0,1])}
+if(a=='kiss'){const m=c.name=='Saif';o.Spine=[0,1,m?.75:-.12];o.Spine2=[0,1,m?.75:-.12];o.Head=m?[.45,1,.45]:[-.45,1,-.3];both([.25,-1,.35],[-.3,0,1])}
 if(a=='carry'){if(c.name==carrier){o.Spine=[0,1,-.1];both([.3,-.75,.4],[-.2,.12,1])}else{o.Spine=[.66,.75,0];o.Head=[.3,1,-.15];arm('Left',[.1,0,-1],[-1,.3,-.2]);arm('Right',[.3,-.2,-.7],[.8,.35,-.35]);
 for(const[n,d]of[['Left',.06],['Right',-.06]]){o[n+'UpLeg']=[-.8,.45,.25+d];o[n+'Leg']=[-.5,-.85,.15];o[n+'Foot']=[-.8,-.55,.2]}}}
 if(a=='sit'){o.drop=c.hipW-.55;o.Spine=[0,1,-.06];for(const[n,k]of[['Left',1],['Right',-1]]){o[n+'UpLeg']=[.04*k,-.04,1];o[n+'Leg']=[0,-1,.04];o[n+'Foot']=c.foot;o[n+'Arm']=[.12*k,-1,.12];o[n+'ForeArm']=o[n+'Hand']=[-.1*k,-.45,1]}}
@@ -4006,7 +4012,7 @@ function reach(c,side,T,pole){const A=c.B[side+'Arm'],F=c.B[side+'ForeArm'],H=c.
 const rq2=c.root.getWorldQuaternion(new T3.Quaternion()),p=pole.clone().applyQuaternion(rq2);p.addScaledVector(u,-p.dot(u)).normalize();const k=(l1*l1+d*d-l2*l2)/(2*l1*d),E=P0.clone().addScaledVector(u,l1*k).addScaledVector(p,l1*Math.sqrt(Math.max(0,1-k*k)));
 aim(A,F,E.clone().sub(P0));aim(F,H,P0.clone().addScaledVector(u,d).sub(E))}
 function mouth(c,u,f){const h=at3(c,'Head'),up=at3(c,'HeadTop_End').sub(h).normalize(),fw=V(0,0,1).applyQuaternion(c.root.getWorldQuaternion(new T3.Quaternion()));fw.addScaledVector(up,-fw.dot(up)).normalize();return h.addScaledVector(up,u).addScaledVector(fw,f)}
-function kiss(k){const M=chars.Saif,G2=chars.Rokia;for(let i=0;i<3;i++){const a=mouth(M,.055,.13),b=mouth(G2,.035,.12),d=a.clone().sub(b);if(!i)M.body.position.y-=Math.max(0,Math.min(.07,d.y));const mv=reqName=='Rokia'?M:G2,sg=reqName=='Rokia'?-1:1;mv.root.position.x+=sg*d.x*k;mv.root.position.z+=sg*d.z*k;M.root.updateMatrixWorld(true);G2.root.updateMatrixWorld(true)}
+function kiss(k){const M=chars.Saif,G2=chars.Rokia;for(let i=0;i<3;i++){const a=mouth(M,0,.1),b=mouth(G2,-.018,.08),d=a.clone().sub(b);if(!i)M.body.position.y-=Math.max(0,Math.min(.09,d.y));const mv=reqName=='Rokia'?M:G2,sg=reqName=='Rokia'?-1:1;mv.root.position.x+=sg*d.x*k;mv.root.position.z+=sg*d.z*k;M.root.updateMatrixWorld(true);G2.root.updateMatrixWorld(true)}
 M.root.updateMatrixWorld(true);G2.root.updateMatrixWorld(true);const w=at3(G2,'Spine'),n=at3(M,'Neck');reach(M,'Left',w.clone(),V(1,-.4,-.3));reach(M,'Right',w,V(-1,-.4,-.3));reach(G2,'Left',n.clone(),V(1,-1,0));reach(G2,'Right',n,V(-1,-1,0))}
 function animate(list,t,k){const L=[...list].sort(a=>a.name==carrier?1:-1);for(const c of L)apply(c,pose(c,t),k);if(pair=='kiss')return kiss(k);if(pair!='carry')return;const C=chars[carrier],K=mate(C),down=y=>V(0,y,0);
 reach(C,'Left',at3(K,'Spine2').add(down(-.08)),V(1,-1,-.3));reach(C,'Right',at3(K,'LeftLeg').lerp(at3(K,'RightLeg'),.5).add(down(-.09)),V(-1,-1,-.3));
@@ -4070,7 +4076,7 @@ function labels(){for(const c of Object.values(chars)){const v=c.B.Head.getWorld
 c.nameEl.hidden=!started||c==me||v.z>1;c.nameEl.style.cssText=`left:${x}px;top:${y}px`;c.bubEl.style.left=x+'px';c.bubEl.style.top=(y-(c==me?0:28))+'px'}}
 let last=0;function loop(ms){const t=ms/1000,dt=Math.min(.05,t-last);last=t;size();air.visible=started;if(onBeach)fly(t);if(!started){const L=Object.values(chars);for(const c of L)apply(c,pose(c,t),1);cam.position.set(0,1.6,innerHeight>innerWidth?4.7:3.2);cam.lookAt(0,innerHeight>innerWidth?-.15:1.3,0)}if(started){step(t,dt);view();labels()}R.render(S,cam);if(!window.HOLD)requestAnimationFrame(loop)}
 function load(n){return fetch('data:application/octet-stream;base64,'+MODELS[n]).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>new T3.GLTFLoader().parse(b,'',ok,no)))}
-window.ready=(async()=>{const gl=load('Rokia'),m=(await load('Saif')).scene,B={};m.traverse(o=>{if(o.isBone){const n=o.name.replace(/^mixamorig:?/,'').replace(/_\d+$/,'');B[n]=B[n]||o}if(o.isSkinnedMesh)o.frustumCulled=false});m.rotation.y=Math.PI;m.traverse(o=>{if(o.isMesh)for(const x of[].concat(o.material))x.color.setScalar(.8)});m.traverse(o=>{if(o.name=='Object_7'&&o.isSkinnedMesh){const p=o.geometry.attributes.position,n=o.geometry.attributes.normal;for(let i=0;i<p.count;i++){const y=p.getY(i);if(y>.16&&y<1.02)p.setXYZ(i,p.getX(i)-n.getX(i)*.012,y-n.getY(i)*.012,p.getZ(i)-n.getZ(i)*.012)}}});makeChar('Saif',m,B);
+window.ready=(async()=>{const gl=load('Rokia'),b=rigBoy((await load('Saif')).scene);makeChar('Saif',b.model,b.B);
 const g=rigGirl((await gl).scene);g.model.traverse(o=>{if(o.isMesh)for(const x of[].concat(o.material))if(x.map){x.emissive.set('#fff');x.emissiveMap=x.map;x.emissiveIntensity=.28;x.needsUpdate=true}});makeChar('Rokia',g.model,g.B);chars.Saif.root.position.set(.38,0,0);chars.Rokia.root.position.set(-.38,0,0);goto(true);$('go').disabled=false;$('go').textContent='Enter';requestAnimationFrame(loop)})();
 function start(n){me=chars[n];other=chars[n=='Saif'?'Rokia':'Saif'];$('login').hidden=true;started=true;intro()}
 $('eye').onclick=()=>{$('pw').type=$('pw').type=='password'?'text':'password'};
