@@ -3988,7 +3988,7 @@ if(a=='wave')arm('Right',[-1,.1,.1],[-.2+Math.sin(t*9)*.4,1,.1]);
 if(a=='surprise')both([.3,-.7,.6],[-.42,1,-.12]);
 if(a=='hold')c.name=='Saif'?arm('Left',[.45,-1,0],[.35,-1,.05]):arm('Right',[-.45,-1,0],[-.35,-1,.05]);
 if(a=='hug'){c.name=='Saif'?both([.45,-.45,.8],[-.75,-.1,.65]):both([.55,-.1,.8],[-1,.1,.15]);o.Head=[.25,1,.15]}
-if(a=='kiss'){const m=c.name=='Saif';o.Spine=[0,1,m?.22:.06];o.Head=m?[.22,1,.42]:[.22,1,-.22];both([.25,-1,.35],[-.3,0,1])}
+if(a=='kiss'){const m=c.name=='Saif';o.Spine=[0,1,m?.34:-.04];o.Head=m?[.34,1,.3]:[-.34,1,-.2];both([.25,-1,.35],[-.3,0,1])}
 if(a=='carry'){if(c.name==carrier){o.Spine=[0,1,-.1];both([.3,-.75,.4],[-.2,.12,1])}else{o.Spine=[.66,.75,0];o.Head=[.3,1,-.15];arm('Left',[.1,0,-1],[-1,.3,-.2]);arm('Right',[.3,-.2,-.7],[.8,.35,-.35]);
 for(const[n,d]of[['Left',.06],['Right',-.06]]){o[n+'UpLeg']=[-.8,.45,.25+d];o[n+'Leg']=[-.5,-.85,.15];o[n+'Foot']=[-.8,-.55,.2]}}}
 if(a=='sit'){o.drop=c.hipW-.55;o.Spine=[0,1,-.06];for(const[n,k]of[['Left',1],['Right',-1]]){o[n+'UpLeg']=[.04*k,-.04,1];o[n+'Leg']=[0,-1,.04];o[n+'Foot']=c.foot;o[n+'Arm']=[.12*k,-1,.12];o[n+'ForeArm']=o[n+'Hand']=[-.1*k,-.45,1]}}
@@ -4006,7 +4006,7 @@ function reach(c,side,T,pole){const A=c.B[side+'Arm'],F=c.B[side+'ForeArm'],H=c.
 const rq2=c.root.getWorldQuaternion(new T3.Quaternion()),p=pole.clone().applyQuaternion(rq2);p.addScaledVector(u,-p.dot(u)).normalize();const k=(l1*l1+d*d-l2*l2)/(2*l1*d),E=P0.clone().addScaledVector(u,l1*k).addScaledVector(p,l1*Math.sqrt(Math.max(0,1-k*k)));
 aim(A,F,E.clone().sub(P0));aim(F,H,P0.clone().addScaledVector(u,d).sub(E))}
 function mouth(c,u,f){const h=at3(c,'Head'),up=at3(c,'HeadTop_End').sub(h).normalize(),fw=V(0,0,1).applyQuaternion(c.root.getWorldQuaternion(new T3.Quaternion()));fw.addScaledVector(up,-fw.dot(up)).normalize();return h.addScaledVector(up,u).addScaledVector(fw,f)}
-function kiss(k){const M=chars.Saif,G2=chars.Rokia,a=mouth(M,.06,.128),b=mouth(G2,.045,.112),d=a.clone().sub(b);G2.root.position.x+=d.x*k;G2.root.position.z+=d.z*k;M.body.position.y-=Math.max(0,Math.min(.12,d.y));
+function kiss(k){const M=chars.Saif,G2=chars.Rokia;for(let i=0;i<3;i++){const a=mouth(M,.055,.13),b=mouth(G2,.035,.12),d=a.clone().sub(b);if(!i)M.body.position.y-=Math.max(0,Math.min(.07,d.y));G2.root.position.x+=d.x*k;G2.root.position.z+=d.z*k;M.root.updateMatrixWorld(true);G2.root.updateMatrixWorld(true)}
 M.root.updateMatrixWorld(true);G2.root.updateMatrixWorld(true);const w=at3(G2,'Spine'),n=at3(M,'Neck');reach(M,'Left',w.clone(),V(1,-.4,-.3));reach(M,'Right',w,V(-1,-.4,-.3));reach(G2,'Left',n.clone(),V(1,-1,0));reach(G2,'Right',n,V(-1,-1,0))}
 function animate(list,t,k){const L=[...list].sort(a=>a.name==carrier?1:-1);for(const c of L)apply(c,pose(c,t),k);if(pair=='kiss')return kiss(k);if(pair!='carry')return;const C=chars[carrier],K=mate(C),down=y=>V(0,y,0);
 reach(C,'Left',at3(K,'Spine2').add(down(-.08)),V(1,-1,-.3));reach(C,'Right',at3(K,'LeftLeg').lerp(at3(K,'RightLeg'),.5).add(down(-.09)),V(-1,-1,-.3));
@@ -4014,20 +4014,30 @@ const n=at3(C,'Neck');reach(K,'Left',n.clone().add(down(-.03)),V(0,-1,.4));reach
 const ring=new T3.Group();{const m=(g,c,y)=>{const x=new T3.Mesh(g,new T3.MeshBasicMaterial({color:c}));x.position.y=y;ring.add(x);return x};m(new T3.BoxGeometry(.12,.05,.1),'#b3122e',0);m(new T3.BoxGeometry(.12,.1,.02),'#b3122e',.07).position.z=-.055;m(new T3.TorusGeometry(.025,.006,8,20),'#ffd56b',.045)}ring.visible=false;S.add(ring);
 // flow
 let carrier='Saif',me,other,pair=null,started=false,free=false;const keys={},joy={x:0,y:0};
-const mate=c=>chars[c.name=='Saif'?'Rokia':'Saif'];function together(type){pair=type;const a=chars[type=='carry'?carrier:'Saif'],b=mate(a);a.walk=b.walk=0;a.body.rotation.z=b.body.rotation.z=0;b.body.position.x=0;
-if(!type){a.act=b.act='idle';ring.visible=false;b.root.position.set(a.root.position.x-.9,0,a.root.position.z);return}
-const h=a.root.rotation.y,f=V(Math.sin(h),0,Math.cos(h)),l=V(f.z,0,-f.x),at=(v,d)=>b.root.position.copy(a.root.position).addScaledVector(v,d);
+const mate=c=>chars[c.name=='Saif'?'Rokia':'Saif'];let approach=null,approachT=0;
+const angLerp=(a,b,k)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*k;
+function spot(type,a){const h=a.root.rotation.y,f=V(Math.sin(h),0,Math.cos(h)),l=V(f.z,0,-f.x),at=(v,d)=>a.root.position.clone().addScaledVector(v,d);
+if(type=='hold')return[at(l,.62),h];if(type=='hug')return[at(f,.25),h+Math.PI];if(type=='kiss')return[at(f,.34),h+Math.PI];
+if(type=='kneel')return[at(f,.95),h+Math.PI];return[at(f,.27),h]}
+function together(type,instant){const a=chars[type=='carry'?carrier:'Saif'],b=mate(a);
+if(type&&!instant){approach=type;approachT=0;pair=null;a.walk=b.walk=0;a.act=type=='kneel'?'kneel':'idle';b.act='idle';ring.visible=type=='kneel';
+if(type=='kneel'){const h=a.root.rotation.y;ring.position.copy(a.root.position).addScaledVector(V(Math.sin(h),0,Math.cos(h)),.47);ring.position.y=.9;ring.rotation.y=h}return}
+const wasApproach=approach;approach=null;pair=type;a.walk=b.walk=0;a.body.rotation.z=b.body.rotation.z=0;b.body.position.x=0;
+if(!type){a.act=b.act='idle';ring.visible=false;if(!wasApproach)b.root.position.set(a.root.position.x-.9,0,a.root.position.z);return}
+const h=a.root.rotation.y,f=V(Math.sin(h),0,Math.cos(h)),[sp,sr]=spot(type,a);b.root.position.copy(sp);b.root.rotation.y=sr;
 a.act=b.act=type;ring.visible=type=='kneel';
-if(type=='hold'){at(l,.62);b.root.rotation.y=h}
-if(type=='hug'||type=='kiss'){at(f,type=='hug'?.25:.34);b.root.rotation.y=h+Math.PI}
-if(type=='kneel'){at(f,.95);b.root.rotation.y=h+Math.PI;b.act='surprise';ring.position.copy(a.root.position).addScaledVector(f,.47);ring.position.y=.9;ring.rotation.y=h}
-if(type=='carry'){at(f,.27);b.root.rotation.y=h}}
+if(type=='kneel'){b.act='surprise';ring.position.copy(a.root.position).addScaledVector(f,.47);ring.position.y=.9;ring.rotation.y=h}}
+function approachStep(dt){const type=approach,a=chars[type=='carry'?carrier:'Saif'],b=mate(a),[sp,sr]=spot(type,a),d=V(sp.x-b.root.position.x,0,sp.z-b.root.position.z),dist=d.length();approachT+=dt;
+if(dist<.04||approachT>8){together(type,true);return}
+b.walk=1;const mv=d.normalize().multiplyScalar(Math.min(dist,1.15*dt));walk(b.root.position,mv.x,mv.z);
+let want=Math.atan2(d.x,d.z);if(dist<.45)want=angLerp(want,sr,1-dist/.45);
+b.root.rotation.y=angLerp(b.root.rotation.y,want,Math.min(1,dt*7))}
 const card=$('card');
 function ask(title,sub,yes,lines){card.hidden=false;let n=0;card.innerHTML=`<div style="font-size:34px">🐱</div><h2 dir="auto">${title}</h2><p id="sub">${sub}</p><p><button id="yes">Yes</button> <button id="no">No</button></p>`;screenText(title,sub);
 $('no').onclick=()=>{const s=lines[n%lines.length];$('sub').textContent=s;screenText(title,s);const z=1+Math.min(++n,6)*.18;$('yes').style.cssText=`font-size:${16*z}px`};$('yes').onclick=()=>{card.hidden=true;yes()}}
 const LINES=['متأكد؟ فكّر تاني 🥺','القطة زعلت 😿','الزرار ده شكله بايظ 😌','طب وعشان خاطري؟','مفيش غير Yes خلاص 💘'];
 let hearts=[];function confetti(){const g=new T3.PlaneGeometry(.09,.09),t=tex(64,64,c=>{c.font='50px sans-serif';c.fillText('❤️',4,50)});for(let i=0;i<140;i++){const m=plane(.11,.11,t,Math.random()*9-4.5,2+Math.random()*4,Math.random()*14-9);hearts.push(m)}}
-function intro(){const a=chars.Saif;goto(true);a.root.position.set(-.35,0,0);a.root.rotation.y=Math.PI/2;together('kneel');card.classList.add('low');const yes=()=>{card.classList.remove('low');together('hug');confetti();setTimeout(()=>{hearts.forEach(x=>x.visible=false);goto(false);screenText('Yaaay ❤️','You made me the happiest');together(null);a.root.position.set(.45,0,-5);chars.Rokia.root.position.set(-.45,0,-5);for(const c of Object.values(chars))c.root.rotation.y=Math.PI;free=true;$('ui').hidden=false;setTimeout(()=>confirmBox(other.name+' بيطلب حضن 🤗',()=>together('hug')),30000)},5000)};if(me.name=='Rokia')ask('Will you be my gf?','please please please 🥺',yes,LINES);else{screenText('Will you be my gf?','');card.hidden=false;card.innerHTML='<h3>إنت راكع ومستني ردها 💍</h3>';setTimeout(()=>{card.hidden=true;yes()},7000)}}
+function intro(){const a=chars.Saif;goto(true);a.root.position.set(-.35,0,0);a.root.rotation.y=Math.PI/2;together('kneel',true);card.classList.add('low');const yes=()=>{card.classList.remove('low');together('hug',true);confetti();setTimeout(()=>{hearts.forEach(x=>x.visible=false);goto(false);screenText('Yaaay ❤️','You made me the happiest');together(null);a.root.position.set(.45,0,-5);chars.Rokia.root.position.set(-.45,0,-5);for(const c of Object.values(chars))c.root.rotation.y=Math.PI;free=true;$('ui').hidden=false;setTimeout(()=>confirmBox(other.name+' بيطلب حضن 🤗',()=>together('hug')),30000)},5000)};if(me.name=='Rokia')ask('Will you be my gf?','please please please 🥺',yes,LINES);else{screenText('Will you be my gf?','');card.hidden=false;card.innerHTML='<h3>إنت راكع ومستني ردها 💍</h3>';setTimeout(()=>{card.hidden=true;yes()},7000)}}
 function confirmBox(text,yes){card.hidden=false;card.innerHTML=`<h3>${text}</h3><p><button id="yes">Yes</button> <button id="no">No</button></p>`;$('yes').onclick=()=>{card.hidden=true;yes()};$('no').onclick=()=>card.hidden=true}
 const CMDS=[[null,/^(وقف|كفاية|نزلني|نزليني|سيبني|سيبيني|stop)/i],['kneel',/خاتم|تتجوزيني|ring/i],['hug',/حضن|hug/i],['kiss',/بوس[ةه]|أبوسك|ابوسك|بوسني|kiss/i],['carry',/شيل|carry/i],['hold',/[إا]يدك|امسك|إمسك|hand/i],['wave',/^(هاي|باي|لوح|hi|bye)/i],['surprise',/مفاجأ|wow/i]];
 function command(s){if(/^(قوم|قومي)/.test(s.trim())){together(null);return true}
@@ -4046,9 +4056,10 @@ cv.onpointerdown=(down=>e=>{tap=[e.clientX,e.clientY];down(e)})(cv.onpointerdown
 cv.onpointercancel=()=>drag=null;cv.onpointerup=e=>{drag=null;if(!free||pair||Math.hypot(e.clientX-tap[0],e.clientY-tap[1])>8)return;const ray=new T3.Raycaster();ray.setFromCamera(new T3.Vector2(e.clientX/cv.clientWidth*2-1,1-e.clientY/cv.clientHeight*2),cam);if(ray.intersectObjects(seatMeshes).length)sit(me)};
 function step(t,dt){const ch=Object.values(chars);if(!me)return;
 if(free){let x=joy.x+(keys.KeyD||0)-(keys.KeyA||0),z=joy.y+(keys.KeyS||0)-(keys.KeyW||0);if(pair=='carry'&&me.name!=carrier){x=Math.sin(t*.35)*.6;z=Math.cos(t*.35)*.6}const l=Math.hypot(x,z),lead=pair?chars[pair=='carry'?carrier:'Saif']:me;me.walk=other.walk=0;
-if(l>.15){if(pair&&pair!='hold'&&pair!='carry')together(null);if(!pair&&me.act!='idle')me.act='idle';lead.walk=1;[x,z]=[x*Math.cos(yaw)+z*Math.sin(yaw),z*Math.cos(yaw)-x*Math.sin(yaw)];const k=1.7*dt/Math.max(1,l),p=lead.root.position;walk(p,x*k,z*k);lead.root.rotation.y=Math.atan2(x,z);
+if(approach&&l<=.15)approachStep(dt);
+else if(l>.15){if(approach||(pair&&pair!='hold'&&pair!='carry'))together(null);if(!pair&&me.act!='idle')me.act='idle';lead.walk=1;[x,z]=[x*Math.cos(yaw)+z*Math.sin(yaw),z*Math.cos(yaw)-x*Math.sin(yaw)];const k=1.7*dt/Math.max(1,l),p=lead.root.position;walk(p,x*k,z*k);lead.root.rotation.y=Math.atan2(x,z);
 if(pair){const h=lead.root.rotation.y,b=mate(lead),carry=pair=='carry';b.root.position.copy(p).add(carry?V(Math.sin(h)*.27,0,Math.cos(h)*.27):V(Math.cos(h)*.62,0,-Math.sin(h)*.62));b.root.rotation.y=h;if(pair=='hold')b.walk=1}}
-else if(!pair){const o=other.root.position,tx=Math.sin(t*.25)*1.6,tz=-5+Math.cos(t*.25)*1.5,d=V(tx-o.x,0,tz-o.z);if(d.length()>.1&&other.act=='idle'){other.walk=.8;o.addScaledVector(d.normalize(),.6*dt);other.root.rotation.y=Math.atan2(d.x,d.z)}}}
+else if(!pair&&!approach){const o=other.root.position,tx=Math.sin(t*.25)*1.6,tz=-5+Math.cos(t*.25)*1.5,d=V(tx-o.x,0,tz-o.z);if(d.length()>.1&&other.act=='idle'){other.walk=.8;o.addScaledVector(d.normalize(),.6*dt);other.root.rotation.y=Math.atan2(d.x,d.z)}}}
 animate(ch,t,Math.min(1,dt*9));
 for(const h of hearts){h.position.y-=dt*.7;h.rotation.y+=dt*3;if(h.position.y<0)h.visible=false}}
 function view(){const p=me.root.position,tall=innerHeight>innerWidth;
