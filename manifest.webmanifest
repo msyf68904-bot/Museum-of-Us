@@ -1,8 +1,8 @@
 {
   "name": "Our Museum",
   "short_name": "Our Museum",
-  "id": "/Museum-of-Us/",
-  "start_url": "./?v=26",
+  "id": "/Museum-of-Us/?app=v27",
+  "start_url": "./?v=27",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
