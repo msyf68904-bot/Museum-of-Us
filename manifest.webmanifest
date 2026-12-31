@@ -1,8 +1,8 @@
 {
   "name": "Our Museum",
   "short_name": "Our Museum",
-  "id": "/Museum-of-Us/?app=v27",
-  "start_url": "./?v=27",
+  "id": "/Museum-of-Us/?app=v29",
+  "start_url": "./?v=29",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
@@ -12,19 +12,19 @@
   "dir": "ltr",
   "icons": [
     {
-      "src": "icon-192-v26.png",
+      "src": "icon-192-v29.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512-v26.png",
+      "src": "icon-512-v29.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-maskable-512-v26.png",
+      "src": "icon-maskable-512-v29.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
